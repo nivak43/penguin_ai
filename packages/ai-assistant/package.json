@@ -1,0 +1,40 @@
+{
+  "name": "@penguinai/ai-assistant",
+  "version": "0.1.0",
+  "description": "Add the Penguin AI assistant (Llama) to your website: a server client that keeps your API key secret, and a drop-in chat widget",
+  "license": "UNLICENSED",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.ts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.js"
+    },
+    "./widget": {
+      "types": "./src/widget.d.ts",
+      "import": "./src/widget.mjs",
+      "default": "./src/widget.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/",
+    "example": "node example/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "penguin-ai",
+    "ai",
+    "assistant",
+    "llama",
+    "chat",
+    "widget"
+  ]
+}

@@ -1,0 +1,8 @@
+.venv
+.env
+*.env
+keys.json
+keys.json.tmp
+tests
+__pycache__
+.pytest_cache

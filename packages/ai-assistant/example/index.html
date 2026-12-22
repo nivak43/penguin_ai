@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acme Farms (demo)</title>
+    <style>
+      body { margin: 0; font: 16px/1.5 system-ui, sans-serif; background: #f5f6f8; color: #1f2937; }
+      header { background: #fff; padding: 16px 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); display: flex; gap: 24px; align-items: center; }
+      header strong { font-size: 20px; }
+      nav a { margin-right: 16px; color: #374151; }
+      main { padding: 24px; max-width: 720px; }
+      #log { background: #fff; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; font: 13px/1.4 ui-monospace, monospace; min-height: 80px; white-space: pre-wrap; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Acme Farms</strong>
+      <nav><a href="/">Home</a><a href="/orders">Orders</a><a href="/fleet">Fleet</a><a href="/support">Support</a></nav>
+    </header>
+    <main>
+      <h1 id="page"></h1>
+      <p>A pretend customer website using <code>@penguinai/ai-assistant</code>. Click the Penguin AI button at the bottom right,
+        pick an AI and try: <em>"show my orders"</em>, <em>"start north field on mower one"</em>, <em>"what can I do here?"</em></p>
+      <h2>Actions the assistant asked for</h2>
+      <div id="log">(none yet)</div>
+    </main>
+
+    <script src="/widget.js"></script>
+    <script>
+      document.getElementById("page").textContent = "Page: " + location.pathname;
+      var log = document.getElementById("log");
+      PenguinAssistant.mountAssistant({
+        endpoint: "/api/assistant",
+        title: "Acme Farms assistant",
+        onAction: function (action) {
+          log.textContent = (log.textContent === "(none yet)" ? "" : log.textContent + "\n") + JSON.stringify(action);
+          // navigate is left to the widget (a normal page load); everything else is only logged here
+          return action.type !== "navigate";
+        },
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,9 @@
+[project]
+name = "penguin-ai-services"
+version = "0.2.0"
+description = "Penguin AI assistant backend for BotControl: navigation, mission start/stop and suggestions (FastAPI)"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

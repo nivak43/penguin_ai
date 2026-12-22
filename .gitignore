@@ -1,0 +1,15 @@
+node_modules/
+# Secrets and local data: never commit
+.env
+*.env
+!.env.example
+keys.json
+ai-services/user_keys.json
+ai-services/user_keys.json.tmp
+keys.json.tmp
+*.tgz
+
+# Python (ai-services)
+.venv/
+__pycache__/
+.pytest_cache/
